@@ -14,6 +14,7 @@ services:
       - ./mysql-data:/var/lib/mysql
     networks:
       - 2tier-network
+    restart: always
     healthcheck:
       test: ["CMD","mysqladmin","ping","-h","localhost"]
       interval: 10s
@@ -38,7 +39,12 @@ services:
       - "5000:3000"
     networks:
       - 2tier-network 
-
+    healthcheck: 
+      test: ["CMD-SHELL","curl -f http:localhost:5000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
 networks:
   2tier-network:

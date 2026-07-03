@@ -11,6 +11,10 @@ app.get("/", (req, res) => {
     res.send("Server Running");
 });
 
+app.get("/health",(req,res)=>{
+    res.send("server health is good");
+});
+
 app.use("/users", require("./routes/users"));
 
 const PORT = process.env.PORT || 3000;
